@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Dhana! 🎂✨</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --rose-gold: #f3a683;
+            --rose-deep: #e77f67;
+            --gold: #ffd32a;
+            --gold-soft: rgba(255, 211, 42, 0.2);
+            --lavender: #c7ecee;
+            --bg-night: #0a0c16;
+            --card-glass: rgba(20, 24, 45, 0.72);
+            --border-glass: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-night);
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(243, 166, 131, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(255, 211, 42, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, #101328 0%, #080912 100%);
+            min-height: 100vh;
+        }
+
+        #skyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* ---------------- INTRO PORTAL ---------------- */
+        #introPortal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #080912;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            transition: 0.8s ease;
+        }
+
+        .portal-halo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid var(--rose-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 24px;
+            box-shadow: 0 0 35px rgba(243, 166, 131, 0.35);
+            animation: pulseHalo 3s infinite ease-in-out alternate;
+        }
+
+        @keyframes pulseHalo {
+            0% { transform: scale(0.95); box-shadow: 0 0 20px rgba(243, 166, 131, 0.3); }
+            100% { transform: scale(1.08); box-shadow: 0 0 45px rgba(255, 211, 42, 0.5); }
+        }
+
+        .portal-btn {
+            background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+            border: none;
+            color: #0c0d18;
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(243, 166, 131, 0.4);
+            margin-top: 25px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+        }
+
+        /* ---------------- MAIN CONTAINER ---------------- */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            max-width: 840px;
+            margin: auto;
+            padding: 40px 18px 90px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .interactive-zone {
+            pointer-events: auto;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            padding: 7px 22px;
+            border-radius: 50px;
+            color: var(--rose-gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 7vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 30%, var(--gold) 70%, var(--rose-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: var(--rose-gold);
+            margin: 6px 0 22px;
+        }
+
+        .warm-quote-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 22px 24px;
+            margin: 20px auto 35px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #f1f2f6;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ---------------- SECTION 1: KEEPSAKE MUSIC BOX & CAKE ---------------- */
+        .stage-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: 28px;
+            padding: 35px 20px;
+            margin: 35px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .section-tag {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .music-box {
+            width: 180px;
+            height: 170px;
+            margin: 25px auto;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .box-lid {
+            width: 190px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--rose-deep));
+            position: absolute;
+            top: 0;
+            left: -5px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0c0d18;
+            font-size: 1.8rem;
+        }
+
+        .box-base {
+            width: 180px;
+            height: 130px;
+            background: linear-gradient(135deg, #1e223f, #121528);
+            border: 2px solid var(--border-glass);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-radius: 0 0 18px 18px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box-glow-ribbon {
+            position: absolute;
+            width: 32px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--rose-gold));
+            opacity: 0.85;
+        }
+
+        .music-box.open .box-lid {
+            transform: translateY(-85px) rotate(-18deg) scale(0.9);
+            opacity: 0;
+        }
+
+        .cake-reveal-container {
+            display: none;
+            animation: fadeInScale 0.7s ease forwards;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .birthday-cake-visual {
+            font-size: 4.5rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 25px var(--gold));
+            animation: floatCake 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatCake {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .candle-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .candle-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* ---------------- SECTION 2: VEERA'S SISTER BLESSINGS & TOKENS ---------------- */
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .token-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 22px 18px;
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+        }
+
+        .token-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 211, 42, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .token-card.activated {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(255, 211, 42, 0.12), rgba(243, 166, 131, 0.08));
+            box-shadow: 0 0 20px rgba(255, 211, 42, 0.2);
+        }
+
+        .token-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .token-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .token-desc {
+            font-size: 0.88rem;
+            color: #b2bec3;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .token-status {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--rose-gold);
+            width: fit-content;
+        }
+
+        .token-card.activated .token-status {
+            background: rgba(255, 211, 42, 0.2);
+            color: var(--gold);
+        }
+
+        /* ---------------- SECTION 3: STARLIGHT WISH LANTERNS ---------------- */
+        .lantern-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .lantern-node {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 50px;
+            padding: 12px 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #d1d5db;
+        }
+
+        .lantern-node:hover {
+            border-color: var(--rose-gold);
+            background: rgba(243, 166, 131, 0.1);
+        }
+
+        .lantern-node.illuminated {
+            background: linear-gradient(135deg, rgba(243, 166, 131, 0.2), rgba(255, 211, 42, 0.15));
+            border-color: var(--gold);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(243, 166, 131, 0.3);
+        }
+
+        .lantern-msg-card {
+            background: rgba(12, 14, 26, 0.9);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-top: 18px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1rem;
+            color: #e2e8f0;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ---------------- SECTION 4: CERTIFICATE & GOLD STAMP ---------------- */
+        .certificate-card {
+            background: linear-gradient(135deg, #14172d, #0d0f1e);
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            padding: 30px 24px;
+            max-width: 500px;
+            margin: 22px auto;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .certificate-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 10px 0;
+            font-size: 0.92rem;
+        }
+
+        .certificate-row span:first-child {
+            color: #9ca3af;
+        }
+
+        .certificate-row span:last-child {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stamp-btn {
+            background: linear-gradient(135deg, var(--gold), var(--rose-gold));
+            border: none;
+            color: #0c0d18;
+            padding: 14px 32px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 6px 25px rgba(255, 211, 42, 0.3);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stamp-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .gold-seal-badge {
+            display: none;
+            position: absolute;
+            top: 28%;
+            right: 20px;
+            border: 3px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            transform: rotate(-12deg);
+            animation: sealDrop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            background: rgba(255, 211, 42, 0.12);
+        }
+
+        @keyframes sealDrop {
+            0% { opacity: 0; transform: rotate(-12deg) scale(2.5); }
+            100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.92rem;
+            color: #8395a7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Touch Fireworks Canvas -->
+    <canvas id="skyCanvas"></canvas>
+
+    <!-- INTRO REVEAL SCREEN -->
+    <div id="introPortal">
+        <div class="portal-halo">
+            ✨
+        </div>
+        <h1 style="font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; margin-bottom: 8px;">
+            HAPPY BIRTHDAY DHANA!
+        </h1>
+        <p style="color: #9ca3af; max-width: 440px; font-size: 1rem; line-height: 1.6;">
+            A special celebration created with pure love and best wishes by your brother Veera.
+        </p>
+        <button class="portal-btn interactive-zone" onclick="openCelebration()">
+            <i class="fa-solid fa-sparkles"></i> Open Celebration
+        </button>
+    </div>
+
+    <!-- MAIN CELEBRATION WRAPPER -->
+    <div class="main-container">
+
+        <div class="badge-pill interactive-zone">
+            <i class="fa-solid fa-heart"></i> Cherished Sister
+        </div>
+
+        <h1 class="hero-title">Happy Birthday Dhana!</h1>
+        <div class="hero-subtitle">Wishing you a lifetime of happiness, peace & success ✨</div>
+
+        <!-- Heartfelt Brother Quote -->
+        <div class="warm-quote-card interactive-zone">
+            "Having you as my sister is one of the greatest blessings in life. Your happiness, health, and bright future will always be the most important priority for your brother Veera. May this birthday bring you endless joy and the fulfillment of all your dreams."
+        </div>
+
+        <!-- ---------------- STAGE 1: KEEPSAKE MUSIC BOX & CAKE ---------------- -->
+        <div class="stage-card interactive-zone">
+            <div class="section-tag">Stage 1: The Birthday Box</div>
+            <div class="section-title">Tap The Music Box To Open 🎁</div>
+            <p style="font-size: 0.9rem; color: #9ca3af;">A special birthday surprise waiting inside.</p>
+
+            <div class="music-box" id="musicBox" onclick="openMusicBox()">
+                <div class="box-lid">🎀</div>
+                <div class="box-base">
+                    <div class="box-glow-ribbon"></div>
+                </div>
+            </div>
+
+            <div class="cake-reveal-container" id="cakeContainer">
+                <div class="birthday-cake-visual">🎂✨</div>
+                <h2 style="color: var(--gold); font-size: 1.35rem; margin-bottom: 8px;">
+                    Make a Wish, Dhana!
+                </h2>
+                <p style="font-size: 0.95rem; line-height: 1.7; color: #e2e8f0; max-width: 500px; margin: auto;">
+                    May this year open new doors of achievements, good health, and wonderful memories for you.
+                </p>
+                <button class="candle-btn" id="blowCandleBtn" onclick="blowCandle()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Blow The Birthday Candle
+                </button>
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 2: VEERA'S SISTER BLESSINGS ---------------- -->
+        <div class="stage-card interactive-zone">
+            <div class="section-tag">Stage 2: Brotherly Blessings</div>
+            <div class="section-title">Veera's Sisterhood Tokens 🌟</div>
+            <p style="font-size: 0.9rem; color: #9ca3af;">Tap each token to activate your lifetime sibling perks.</p>
+
+            <div class="token-grid">
+                
+                <div class="token-card" onclick="activateToken(this)">
+                    <div>
+                        <div class="token-icon">🛡️</div>
+                        <div class="token-title">Unconditional Support</div>
+                        <div class="token-desc">In whatever path or life goals you choose, Veera will always stand right by your side with solid support.</div>
+                    </div>
+                    <div class="token-status">Tap To Activate</div>
+                </div>
+
+                <div class="token-card" onclick="activateToken(this)">
+                    <div>
+                        <div class="token-icon">🍕</div>
+                        <div class="token-title">Unlimited Treat Pass</div>
+                        <div class="token-desc">Full rights to request your favorite snacks, foods, and desserts sponsored happily by Veera.</div>
+                    </div>
+                    <div class="token-status">Tap To Activate</div>
+                </div>
+
+                <div class="token-card" onclick="activateToken(this)">
+                    <div>
+                        <div class="token-icon">🕊️</div>
+                        <div class="token-title">Peace & Comfort Vault</div>
+                        <div class="token-desc">A safe space for heartfelt conversations, guidance, and peaceful listening whenever you need it.</div>
+                    </div>
+                    <div class="token-status">Tap To Activate</div>
+                </div>
+
+                <div class="token-card" onclick="activateToken(this)">
+                    <div>
+                        <div class="token-icon">🚀</div>
+                        <div class="token-title">Dream Co-Pilot</div>
+                        <div class="token-desc">Continuous encouragement and celebration in every single milestone and dream you achieve.</div>
+                    </div>
+                    <div class="token-status">Tap To Activate</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 3: STARLIGHT WISH LANTERNS ---------------- -->
+        <div class="stage-card interactive-zone">
+            <div class="section-tag">Stage 3: Sibling Notes</div>
+            <div class="section-title">Starlight Wish Lanterns 🏮</div>
+            <p style="font-size: 0.9rem; color: #9ca3af;">Tap each lantern to illuminate and read a personal message from Veera.</p>
+
+            <div class="lantern-container">
+                <div class="lantern-node" onclick="showLanternMessage(this, 0)">
+                    <span>🏮</span> 1. Sisterhood Blessing
+                </div>
+                <div class="lantern-node" onclick="showLanternMessage(this, 1)">
+                    <span>🏮</span> 2. Positivity & Warmth
+                </div>
+                <div class="lantern-node" onclick="showLanternMessage(this, 2)">
+                    <span>🏮</span> 3. Always By Your Side
+                </div>
+                <div class="lantern-node" onclick="showLanternMessage(this, 3)">
+                    <span>🏮</span> 4. Birthday Wishes
+                </div>
+            </div>
+
+            <div class="lantern-msg-card" id="lanternDisplay">
+                ✨ Tap any lantern above to light it up and read Veera's message!
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 4: CERTIFICATE & GOLD STAMP ---------------- -->
+        <div class="stage-card interactive-zone">
+            <div class="section-tag">Stage 4: Lifetime Keepsake</div>
+            <div class="section-title">Cherished Sister Certificate 📜</div>
+
+            <div class="certificate-card">
+                <div class="gold-seal-badge" id="goldSeal">VALIDATED ⭐</div>
+
+                <div style="font-size: 1.15rem; font-weight: 800; color: var(--gold); margin-bottom: 14px;">
+                    LIFETIME SISTERHOOD CERTIFICATE
+                </div>
+
+                <div class="certificate-row">
+                    <span>Honored Sister:</span>
+                    <span>Dhana ✨</span>
+                </div>
+                <div class="certificate-row">
+                    <span>Presented By:</span>
+                    <span>Veera 🤝</span>
+                </div>
+                <div class="certificate-row">
+                    <span>Brotherly Support:</span>
+                    <span>100% Lifetime Promise</span>
+                </div>
+                <div class="certificate-row">
+                    <span>Status:</span>
+                    <span>Always Loved & Cherished</span>
+                </div>
+            </div>
+
+            <button class="stamp-btn" id="stampBtn" onclick="stampCertificate()">
+                <i class="fa-solid fa-stamp"></i> Tap To Apply Gold Seal
+            </button>
+        </div>
+
+        <footer class="interactive-zone">
+            Crafted with warmth & best wishes by Veera for Dhana • Happy Birthday! 🎂✨
+        </footer>
+
+    </div>
+
+    <!-- ---------------- JAVASCRIPT ENGINE ---------------- -->
+    <script>
+        // --- Web Audio Synthesizer ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type = 'triangle', duration = 0.25, delay = 0, gainLevel = 0.12) {
+            setTimeout(() => {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(gainLevel, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }, delay * 1000);
+        }
+
+        function playHarmonicChime() {
+            [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                playTone(f, 'sine', 0.4, i * 0.09, 0.15);
+            });
+        }
+
+        // --- Portal Reveal ---
+        function openCelebration() {
+            playHarmonicChime();
+            const portal = document.getElementById('introPortal');
+            portal.style.opacity = '0';
+            setTimeout(() => portal.style.display = 'none', 800);
+            
+            confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+            spawnFirework(window.innerWidth / 2, window.innerHeight * 0.4);
+        }
+
+        // --- Stage 1: Music Box ---
+        let boxOpened = false;
+        function openMusicBox() {
+            if (boxOpened) return;
+            boxOpened = true;
+            playHarmonicChime();
+
+            const box = document.getElementById('musicBox');
+            box.classList.add('open');
+
+            setTimeout(() => {
+                box.style.display = 'none';
+                document.getElementById('cakeContainer').style.display = 'block';
+                confetti({ particleCount: 100, spread: 75, origin: { y: 0.55 } });
+            }, 600);
+        }
+
+        function blowCandle() {
+            playHarmonicChime();
+            const btn = document.getElementById('blowCandleBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Wish Made & Blessed! ✨';
+            btn.style.borderColor = '#2ecc71';
+            btn.style.color = '#2ecc71';
+            btn.disabled = true;
+
+            confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
+        }
+
+        // --- Stage 2: Tokens ---
+        function activateToken(card) {
+            if (card.classList.contains('activated')) return;
+            card.classList.add('activated');
+            card.querySelector('.token-status').innerText = 'Activated & Promised';
+            playTone(659.25, 'sine', 0.3, 0, 0.15);
+            playTone(783.99, 'sine', 0.35, 0.08, 0.15);
+            confetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
+        }
+
+        // --- Stage 3: Lanterns ---
+        const lanternMessages = [
+            "<strong>1. Sisterhood Blessing 🏮:</strong><br>'Dhana, having you in our family brings so much happiness and calm. You are a wonderful sister, and I am always grateful for you.'",
+            "<strong>2. Positivity & Warmth 🌟:</strong><br>'Your caring nature and understanding mind bring warmth to everyone around you. Keep shining with the same genuine heart.'",
+            "<strong>3. Always By Your Side 🛡️:</strong><br>'In whatever dreams or milestones you aim for in life, your brother Veera will always be there to support, guide, and cheer for you.'",
+            "<strong>4. Birthday Wishes 🎂:</strong><br>'Happy Birthday Dhana! May this year bring you excellent health, peaceful moments, great success in your career, and infinite smiles!'"
+        ];
+
+        function showLanternMessage(element, index) {
+            playTone(523 + index * 65, 'sine', 0.35, 0, 0.15);
+            document.querySelectorAll('.lantern-node').forEach(n => n.classList.remove('illuminated'));
+            element.classList.add('illuminated');
+            document.getElementById('lanternDisplay').innerHTML = lanternMessages[index];
+            confetti({ particleCount: 35, spread: 45, origin: { y: 0.7 } });
+        }
+
+        // --- Stage 4: Certificate Seal ---
+        let sealed = false;
+        function stampCertificate() {
+            if (sealed) return;
+            sealed = true;
+            playHarmonicChime();
+
+            document.getElementById('goldSeal').style.display = 'block';
+            const btn = document.getElementById('stampBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Sealed with Love by Veera';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            confetti({
+                particleCount: 140,
+                spread: 90,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // ---------------- PARTICLES / FIREWORKS CANVAS ----------------
+        const canvas = document.getElementById('skyCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnFirework(x, y) {
+            playTone(320 + Math.random() * 150, 'sine', 0.2, 0, 0.08);
+            const colors = ['#f3a683', '#ffd32a', '#c7ecee', '#ffffff', '#e77f67'];
+            const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+            const count = 30;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i;
+                const speed = Math.random() * 3.5 + 1.5;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.02 + 0.015,
+                    color: chosenColor,
+                    size: Math.random() * 2.5 + 1
+                });
+            }
+        }
+
+        function renderCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04; // Gentle gravity
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            requestAnimationFrame(renderCanvas);
+        }
+        renderCanvas();
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.clientY < window.innerHeight * 0.9) {
+                spawnFirework(e.clientX, e.clientY);
+            }
+        });
+    </script>
+</body>
+</html>
